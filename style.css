@@ -1,0 +1,510 @@
+/* Финальная палитра: глубокий темно-зеленый, беж и сочный рыжий акцент */
+:root {
+    --bg-dark-jungle: #040f07;  /* Цвет ночной чащи */
+    --accent-orange: #e67e22;   /* Рыжий цвет шерсти носача */
+    --accent-glow: #d35400;     /* Глубокий рыжий для кнопок */
+    --jungle-green: #2ecc71;    /* Салатовый цвет свежей ботвы */
+    --card-bg: #0b1f12;         /* Зеленый для фона карточек */
+    --text-light: #f5f7f6;      /* Нежный бежево-белый для текста */
+    --text-muted: #8fa397;      /* Приглушенный лесной для описаний */
+}
+
+/* Базовые настройки страницы */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark-jungle);
+    color: var(--text-light);
+    overflow-x: hidden;
+    position: relative;
+    padding-top: 70px;
+    background-image:
+        radial-gradient(circle at 10% 20%, rgba(46, 204, 113, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(230, 126, 34, 0.03) 0%, transparent 40%);
+}
+
+/* Эффектная верхняя панель (Glassmorphism) */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(4, 15, 7, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(46, 204, 113, 0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: var(--text-light);
+    font-size: 1.35rem;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-light);
+}
+
+/* Выделенная кнопка игры в меню */
+.nav-btn-game {
+    background-color: rgba(230, 126, 34, 0.15);
+    border: 1px solid var(--accent-orange);
+    padding: 8px 18px;
+    border-radius: 20px;
+    color: var(--accent-orange) !important;
+}
+
+.nav-btn-game:hover {
+    background-color: var(--accent-orange);
+    color: white !important;
+    box-shadow: 0 0 15px rgba(230, 126, 34, 0.4);
+}
+
+/* Главный приветственный баннер (Hero) */
+.hero {
+    background: linear-gradient(rgba(4, 15, 7, 0.85), rgba(4, 15, 7, 0.45)),
+                url('https://unsplash.com');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.badge {
+    background-color: rgba(46, 204, 113, 0.12);
+    color: var(--jungle-green);
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.hero-content h1 {
+    font-size: 3.8rem;
+    margin-bottom: 18px;
+    text-shadow: 2px 4px 15px rgba(0,0,0,0.8);
+}
+
+.hero-content p {
+    font-size: 1.35rem;
+    max-width: 750px;
+    margin: 0 auto 35px auto;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-glow));
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 20px rgba(230, 126, 34, 0.3);
+}
+
+.btn:hover {
+    background: var(--jungle-green);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(46, 204, 113, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: var(--bg-dark-jungle);
+}
+
+/* Раздел Среда обитания */
+.habitat-section {
+    background-color: #06190d;
+    padding: 90px 0;
+}
+
+.habitat-content {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+
+.habitat-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.habitat-text h2 {
+    color: var(--jungle-green);
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+}
+
+.habitat-text p {
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.habitat-visual {
+    flex: 1;
+    min-width: 300px;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.habitat-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Сетка фактов */
+.container {
+    max-width: 1200px;
+    margin: 100px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 2.6rem;
+    margin-bottom: 55px;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 65px;
+    height: 4px;
+    background-color: var(--accent-orange);
+    margin: 15px auto 0 auto;
+    border-radius: 2px;
+}
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 40px;
+}
+
+/* Дизайн карточек с изумрудным свечением */
+.fact-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(46, 204, 113, 0.08);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.fact-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(46, 204, 113, 0.35);
+    box-shadow: 0 15px 35px rgba(46, 204, 113, 0.15);
+}
+
+.card-img-wrapper {
+    height: 240px;
+    overflow: hidden;
+}
+
+.fact-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.fact-text {
+    padding: 30px;
+}
+
+.fact-text h3 {
+    color: var(--accent-orange);
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.fact-text p {
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-size: 0.98rem;
+}
+/* Секция Заповедника Labuk Bay */
+.labuk-section {
+    background-color: #05160c;
+    padding: 100px 0;
+    border-top: 1px solid rgba(46, 204, 113, 0.05);
+    border-bottom: 1px solid rgba(46, 204, 113, 0.05);
+}
+
+.labuk-grid {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    flex-wrap: wrap-reverse;
+}
+
+.sub-badge {
+    color: var(--accent-orange);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    display: inline-block;
+}
+
+.labuk-text h2 {
+    font-size: 2.5rem;
+    margin: 10px 0 22px 0;
+    line-height: 1.2;
+}
+
+.labuk-text p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.65;
+    font-size: 1.05rem;
+}
+
+.labuk-visual {
+    flex: 1;
+    min-width: 320px;
+    height: 380px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    border: 1px solid rgba(46, 204, 113, 0.1);
+}
+
+.labuk-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Оформление твоего Rutube плеера */
+.video-block {
+    background-color: #030d05;
+    padding: 100px 0;
+}
+
+.video-subtitle {
+    margin-top: -35px;
+    margin-bottom: 45px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+.rutube-wrapper {
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65);
+    background-color: #000;
+    line-height: 0;
+    border: 2px solid rgba(46, 204, 113, 0.15); /* Избавились от серого экрана */
+}
+
+/* Блок интерактивной мини-игры */
+.game-block {
+    background-color: #071f11;
+    padding: 100px 0;
+    border-top: 1px solid rgba(46, 204, 113, 0.05);
+}
+
+.game-desc {
+    color: var(--text-muted);
+    margin-bottom: 35px;
+    font-size: 1.1rem;
+}
+
+.game-box {
+    background-color: var(--card-bg);
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 45px;
+    border-radius: 24px;
+    border: 1px solid rgba(46, 204, 113, 0.15);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+/* Круглый аватар носача в игре */
+.monkey-character img {
+    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border: 4px solid var(--accent-orange);
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(230, 126, 34, 0.3);
+}
+
+.game-status {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+    min-height: 28px;
+    transition: color 0.3s ease;
+}
+
+.food-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* Кнопки еды */
+.food-btn {
+    background-color: #163622;
+    color: var(--text-light);
+    border: 1px solid rgba(46, 204, 113, 0.25);
+    padding: 12px 26px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.food-btn:hover {
+    background: linear-gradient(135deg, var(--accent-orange), var(--accent-glow));
+    border-color: var(--accent-orange);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+}
+
+/* Подвал (Footer) */
+footer {
+    background-color: #020a04;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(46, 204, 113, 0.03);
+}
+
+.text-center { text-align: center; }
+
+/* Адаптивность для телефонов */
+@media (max-width: 768px) {
+    .nav-menu { display: none; }
+    body { padding-top: 60px; }
+    .hero-content h1 { font-size: 2.6rem; }
+    .hero-content p { font-size: 1.1rem; }
+    .section-title { font-size: 2rem; }
+    .rutube-wrapper iframe {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Настройки для гуляющего носача в подвале */
+/* Настройки для гуляющего носача в подвале (без круга) */
+.walking-monkey {
+    position: absolute;
+    bottom: 5px; /* Прижимаем к полу подвала */
+    left: 0;
+    width: 90px; /* Сделали чуть пошире, чтобы картинка смотрелась отлично */
+    height: auto; /* Высота подстроится сама, картинка не сожмется */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6); /* Красивая тень под лапами */
+    z-index: 5;
+    pointer-events: none; /* Не мешает нажимать на текст */
+    transition: transform 0.1s linear;
+}
+
+/* Стили для интерактивных листьев на экране */
+.interactive-leaf {
+    position: fixed; /* Закрепляем на экране, чтобы они плавали везде */
+    z-index: 999; /* Листья будут поверх контента, чтобы на них можно было нажать */
+    cursor: pointer;
+    user-select: none;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+    animation: leafSway 4s ease-in-out infinite alternate; /* Легкое покачивание на месте */
+}
+
+.interactive-leaf:hover {
+    opacity: 1; /* Листик становится ярче при наведении мышки */
+}
+
+/* Анимация легкого покачивания листьев по воздуху */
+@keyframes leafSway {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    100% {
+        transform: translate(15px, 15px) rotate(15deg);
+    }
+}
+
